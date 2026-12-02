@@ -34,4 +34,4 @@ function createEventBus() {
   return { subscribe, emit };
 }
 
-export const eventBus = createEventBus();
+export const eventBus = createEventBus(); 
