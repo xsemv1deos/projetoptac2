@@ -1,37 +1,43 @@
-/**
- * Cria um barramento de eventos simples no padrao Observer
- * @returns {{ subscribe: Function, emit: Function }}
- */
-function createEventBus() {
-  // Map de tipo de evento -> conjunto de callbacks inscrito
-  const listenersByType = new Map();
+class EventBus {
+  constructor() {
+    this.listeners = new Map();
+  }
 
-  function subscribe(eventType, listener) {
-    if (!listenersByType.has(eventType)) {
-      listenersByType.set(eventType, new Set());
+  subscribe(eventName, callback) {
+    if (!this.listeners.has(eventName)) {
+      this.listeners.set(eventName, new Set());
     }
-    const listeners = listenersByType.get(eventType);
-    listeners.add(listener);
+    this.listeners.get(eventName).add(callback);
 
-    // Retorna funcao de cancelamento (cleanup) para evitar inscricoes duplicadas
-    return function unsubscribe() {
-      listeners.delete(listener);
-      if (listeners.size === 0) {
-        listenersByType.delete(eventType);
-      }
+    return () => {
+      this.unsubscribe(eventName, callback);
     };
   }
 
-  function emit(eventType, payload) {
-    const listeners = listenersByType.get(eventType);
-    if (!listeners) return;
-
-    listeners.forEach((listener) => {
-      listener(payload);
-    });
+  on(eventName, callback) {
+    return this.subscribe(eventName, callback);
   }
 
-  return { subscribe, emit };
+  unsubscribe(eventName, callback) {
+    const callbacks = this.listeners.get(eventName);
+    if (!callbacks) return;
+    callbacks.delete(callback);
+    if (callbacks.size === 0) {
+      this.listeners.delete(eventName);
+    }
+  }
+
+  off(eventName, callback) {
+    this.unsubscribe(eventName, callback);
+  }
+
+  emit(eventName, payload) {
+    const callbacks = this.listeners.get(eventName);
+    if (!callbacks) return;
+    callbacks.forEach((callback) => {
+      callback(payload);
+    });
+  }
 }
 
-export const eventBus = createEventBus(); 
+export const eventBus = new EventBus();
