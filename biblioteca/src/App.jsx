@@ -12,13 +12,13 @@ import { Footer } from "@/components/Footer";
 const LIBRARY_NAME = "Biblioteca Meridiano";
 
 export default function App() {
-  // Estado elevado do filtro de genero 
+
   const [activeGenre, setActiveGenre] = useState("All");
 
-  // Lista de emprestimos ativos; o contador e derivado de loans.length 
+
   const [loans, setLoans] = useState([]);
 
-  // Alternancia de tema claro/escuro aplicada no elemento raiz da aplicacao 
+
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   const filteredBooks =

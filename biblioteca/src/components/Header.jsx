@@ -2,7 +2,7 @@ import { BookOpen, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Header({ libraryName, loansCount, isDarkMode, onToggleTheme }) {
-  // Contador derivado diretamente do tamanho do array de emprestimos ativos
+
   const loansLabel = `Empréstimos (${loansCount})`;
 
   return (

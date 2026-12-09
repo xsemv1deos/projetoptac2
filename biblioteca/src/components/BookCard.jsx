@@ -3,7 +3,6 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Button } from "@/components/ui/button";
 import { eventBus } from "@/lib/lib/eventBus";
 
-// Cor neutra de capa por genero para evitar dependencias de imagens externas
 const GENRE_COVER_STYLES = {
   "Computer Science": "bg-sky-900 text-sky-100 dark:bg-sky-950 dark:text-sky-200",
   "Science Fiction": "bg-indigo-900 text-indigo-100 dark:bg-indigo-950 dark:text-indigo-200",
@@ -13,7 +12,7 @@ const GENRE_COVER_STYLES = {
 };
 
 /**
- * Simula consulta assincrona ao acervo usando Promise e setTimeout.
+
  * @param {{ id: string, title: string, available: boolean }} book
  * @returns {Promise<boolean>}
  */
@@ -26,7 +25,7 @@ function checkBookAvailabilityAsync(book) {
 }
 
 export function BookCard({ book, isLoaned, onBorrowBook }) {
-  // Desestruturacao exigida no RF1
+
   const { id, title, author, genre, pages, available } = book;
 
   const [isChecking, setIsChecking] = useState(false);
@@ -41,7 +40,6 @@ export function BookCard({ book, isLoaned, onBorrowBook }) {
     setIsChecking(true);
     setAvailabilityStatus(null);
 
-    // Ordem no event loop: sincrono -> microtask (await / .then) -> macrotask (setTimeout)
     const isAvailableNow = await checkBookAvailabilityAsync(book);
 
     const statusMessage = isAvailableNow
@@ -68,16 +66,10 @@ export function BookCard({ book, isLoaned, onBorrowBook }) {
   return (
     <Card className="group flex h-full flex-col justify-between border-stone-200 bg-white transition-shadow duration-200 hover:shadow-lg dark:border-stone-800 dark:bg-stone-900">
       <div>
-        <div
-          className={`flex h-28 items-center justify-between rounded-t-xl px-5 transition-transform duration-200 group-hover:scale-[1.01] ${coverStyle}`}
-        >
-          <span className="text-3xl font-bold tracking-wider">{initial}</span>
-          <span className="rounded-md bg-black/25 px-2.5 py-1 text-xs font-medium">
-            {genre}
-          </span>
-        </div>
-
         <CardHeader className="pb-2">
+             <div>
+                <img src={book.img} alt="" />
+             </div>
           <CardTitle className="text-base leading-snug text-stone-900 dark:text-stone-100">
             {title}
           </CardTitle>
@@ -87,6 +79,9 @@ export function BookCard({ book, isLoaned, onBorrowBook }) {
         <CardContent className="space-y-2 text-xs text-stone-600 dark:text-stone-400">
           <div className="flex items-center justify-between">
             <span>{pages} páginas</span>
+            <span className="rounded-md bg-black/25 px-2.5 py-1 text-xs font-medium">
+                {genre}
+              </span>
             <span
               className={
                 available

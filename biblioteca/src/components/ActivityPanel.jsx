@@ -11,7 +11,6 @@ export function ActivityPanel() {
       setActivities((prev) => [item, ...prev].slice(0, MAX_ACTIVITIES));
     }
 
-    // Inscricao no Observer e cancelamento obrigatorio no cleanup
     const unsubscribe = eventBus.subscribe("activity", handleNewActivity);
     return () => {
       unsubscribe();

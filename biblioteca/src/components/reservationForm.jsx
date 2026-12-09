@@ -4,7 +4,6 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { eventBus } from "@/lib/lib/eventBus";
 
-// Validacao simples: exige '@' e ao menos um '.' apos o '@'
 function isValidSimpleEmail(value) {
   const trimmed = value.trim();
   const atIndex = trimmed.indexOf("@");

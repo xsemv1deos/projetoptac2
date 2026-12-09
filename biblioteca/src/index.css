@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 
-/* Habilita a variante `dark:` respondendo à classe `.dark` em um ancestral */
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
